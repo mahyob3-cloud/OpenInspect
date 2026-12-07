@@ -8,7 +8,10 @@ from carbontrack.io import load_activities, load_factors, write_results
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="carbontrack", description="Calculate CO2e from activity CSVs.")
+    parser = argparse.ArgumentParser(
+        prog="carbontrack",
+        description="Calculate CO2e from activity CSVs.",
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
     calc = subparsers.add_parser("calculate", help="calculate emissions from CSV files")
     calc.add_argument("--activities", required=True, help="activity data CSV")
