@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use OpenInspect in research or educational work, please cite this project."
+title: "OpenInspect"
+authors:
+  - family-names: Adil
+    given-names: Abdulaziz
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+repository-code: https://github.com/mahyob3-cloud/OpenInspect
