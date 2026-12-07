@@ -1,0 +1,2 @@
+factor_id,activity_name,unit,kg_co2e_per_unit,scope,source,geography,reference_year,dataset_version
+F-DEMO-001,Demonstration fuel,litre,2.5,1,Synthetic illustrative value - NOT AN OFFICIAL FACTOR,DEMO,2026,demo-0.1
