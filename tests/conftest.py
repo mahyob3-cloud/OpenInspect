@@ -1,3 +1,4 @@
+import importlib
 import os
 import tempfile
 
@@ -12,11 +13,10 @@ def client(monkeypatch):
     monkeypatch.setenv("OPENINSPECT_DATABASE_URL", f"sqlite:///{db_path}")
 
     # Import after setting the database URL so the app binds to the test database.
-    import importlib
     import openinspect.config
     import openinspect.database
-    import openinspect.models
     import openinspect.main
+    import openinspect.models
 
     importlib.reload(openinspect.config)
     importlib.reload(openinspect.database)
