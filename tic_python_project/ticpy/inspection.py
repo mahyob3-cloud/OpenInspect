@@ -1,7 +1,7 @@
 """Structured inspection and measurement evaluation primitives."""
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any
