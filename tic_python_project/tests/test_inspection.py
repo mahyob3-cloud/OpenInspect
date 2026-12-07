@@ -63,7 +63,7 @@ def test_inspection_record_serializes_decimal_and_dates() -> None:
         asset_reference="ASSET-001",
         inspector="Inspector A",
         procedure_reference="PROC-01",
-        inspected_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        inspected_at=datetime(2026, 1, 1, tzinfo=UTC),
         measurements=(measurement(),),
     )
     payload = record.to_dict()
