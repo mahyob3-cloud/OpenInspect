@@ -1,0 +1,2 @@
+activity_id,description,factor_id,quantity,unit,period_start,period_end,facility
+A-001,Demonstration fuel use,F-DEMO-001,100,litre,2026-01-01,2026-01-31,Demo facility
