@@ -1,13 +1,13 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
+from openinspect import models, schemas
 from openinspect.config import API_PREFIX
 from openinspect.database import Base, engine, get_db
-from openinspect import models, schemas
 
 Base.metadata.create_all(bind=engine)
 
@@ -170,7 +170,7 @@ def get_inspection_report(inspection_id: int, db: Session = Depends(get_db)):
     findings = item.findings
     inspection_data = schemas.InspectionRead.model_validate(item)
     return schemas.InspectionReport(
-        generated_at=datetime.now(timezone.utc),
+        generated_at=datetime.now(UTC),
         inspection=inspection_data,
         equipment=schemas.EquipmentRead.model_validate(item.equipment),
         inspector=schemas.InspectorRead.model_validate(item.inspector),
