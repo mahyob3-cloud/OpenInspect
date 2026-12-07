@@ -74,8 +74,7 @@ def test_full_finding_workflow() -> None:
     finding = finding.assign_action(action)
     with pytest.raises(ValueError, match="must be marked implemented"):
         finding.mark_implemented()
-    finding = finding.assign_action(action.mark_implemented("TRAIN-REC-22"))
-    finding = finding.mark_implemented()
+    finding = finding.mark_implemented(action.mark_implemented("TRAIN-REC-22"))
     with pytest.raises(ValueError, match="evidence reference is required"):
         finding.verify("")
     finding = finding.verify("FOLLOW-UP-AUDIT-02")
