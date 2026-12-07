@@ -64,7 +64,10 @@ def test_duplicate_factor_is_rejected_by_loader(tmp_path) -> None:
     from carbontrack.io import load_factors
 
     csv_file = tmp_path / "factors.csv"
-    header = "factor_id,activity_name,unit,kg_co2e_per_unit,scope,source,geography,reference_year,dataset_version\n"
+    header = (
+        "factor_id,activity_name,unit,kg_co2e_per_unit,scope,source,"
+        "geography,reference_year,dataset_version\n"
+    )
     row = "F-001,Demo,litre,2.5,1,Test,TEST,2026,v1\n"
     csv_file.write_text(header + row + row, encoding="utf-8")
     with pytest.raises(ValueError, match="Duplicate factor_id"):
