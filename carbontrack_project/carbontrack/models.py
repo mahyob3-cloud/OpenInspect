@@ -31,7 +31,10 @@ class EmissionFactor:
     dataset_version: str
 
     def __post_init__(self) -> None:
-        for field_name in ("factor_id", "activity_name", "unit", "source", "geography", "dataset_version"):
+        required_fields = (
+            "factor_id", "activity_name", "unit", "source", "geography", "dataset_version"
+        )
+        for field_name in required_fields:
             if not getattr(self, field_name).strip():
                 raise ValueError(f"{field_name} cannot be empty")
         value = as_decimal(self.kg_co2e_per_unit, "kg_co2e_per_unit")
