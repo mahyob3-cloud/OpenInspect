@@ -1,10 +1,10 @@
 """Tender opportunity and bid qualification domain models."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
-from collections.abc import Iterable
 
 
 class OpportunityStage(StrEnum):
