@@ -121,12 +121,20 @@ class Finding:
             status=FindingStatus.ACTION_PLANNED,
         )
 
-    def mark_implemented(self) -> "Finding":
-        if self.status != FindingStatus.ACTION_PLANNED or self.corrective_action is None:
+    def mark_implemented(
+        self,
+        action: CorrectiveAction | None = None,
+    ) -> "Finding":
+        selected_action = action or self.corrective_action
+        if self.status != FindingStatus.ACTION_PLANNED or selected_action is None:
             raise ValueError("A planned corrective action is required")
-        if self.corrective_action.status != "implemented":
+        if selected_action.status != "implemented":
             raise ValueError("Corrective action must be marked implemented first")
-        return replace(self, status=FindingStatus.IMPLEMENTED)
+        return replace(
+            self,
+            corrective_action=selected_action,
+            status=FindingStatus.IMPLEMENTED,
+        )
 
     def verify(self, evidence_reference: str) -> "Finding":
         if self.status != FindingStatus.IMPLEMENTED:
