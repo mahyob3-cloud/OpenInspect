@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 
 import pytest
@@ -19,7 +19,7 @@ def measurement(value: str = "10.0", unit: str = "mm") -> Measurement:
         value=Decimal(value),
         unit=unit,
         measured_by="Inspector A",
-        measured_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        measured_at=datetime(2026, 1, 1, tzinfo=UTC),
     )
 
 
